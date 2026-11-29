@@ -1,10 +1,16 @@
+
 package com.example.website.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
 
 @Entity
-@Table(name = "users")
+@Table(
+    name = "users",
+    uniqueConstraints = {
+        @UniqueConstraint(columnNames = "username")
+    }
+)
 @Data
 public class User {
 
@@ -12,9 +18,12 @@ public class User {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(nullable = false, unique = true, length = 100)
     private String username;
 
+    @Column(nullable = false)
     private String password;
 
+    @Column(nullable = false, length = 20)
     private String role;
 }
