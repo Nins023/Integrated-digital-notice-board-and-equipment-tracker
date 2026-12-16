@@ -172,7 +172,12 @@ loginForm.addEventListener("submit", async function (event) {
             throw new Error("The server did not provide a dashboard destination.");
         }
 
-        window.location.assign(result.redirectUrl);
+        const selectedRole = roleInput.value;
+        const destination = selectedRole === "ADMIN"
+            ? "/admin-dashboard.html"
+            : result.redirectUrl;
+
+        window.location.assign(destination);
 
     } catch (error) {
 
