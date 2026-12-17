@@ -1,0 +1,14 @@
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\Config\Security.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\controller\AdminController.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\controller\AuthController.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\controller\FacultyController.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\controller\MainController.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\controller\StudentController.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\dto\LoginRequest.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\Main.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\model\admin.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\model\faculty.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\model\User.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\repository\UserRepository.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\seeder\DataSeeder.java
+C:\Digital board notice and Equipment tracker html\demo\src\main\java\com\example\website\Service\AuthService.java
