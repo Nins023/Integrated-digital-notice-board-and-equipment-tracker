@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account | Campus Hub</title>
+  <link rel="stylesheet" href="/css/register.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>Campus Hub</h1>
+      <p>Create an account</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card" id="formCard">
+      <h2>Sign up</h2>
+      <p class="muted">An administrator reviews every new account. You can sign in once it's approved.</p>
+
+      <form id="registerForm" novalidate>
+        <fieldset>
+          <legend>I am a</legend>
+          <div class="role-options">
+            <label class="role">
+              <input type="radio" name="role" value="STUDENT" checked>
+              <span><strong>Student</strong>Check the notice board and borrow equipment.</span>
+            </label>
+            <label class="role">
+              <input type="radio" name="role" value="FACULTY">
+              <span><strong>Faculty</strong>Post events and found items for the board.</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <label for="username">Username</label>
+        <input type="text" id="username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" autocomplete="new-password" minlength="8" required>
+        <p class="hint">At least 8 characters.</p>
+
+        <label for="confirm">Confirm password</label>
+        <input type="password" id="confirm" autocomplete="new-password" required>
+
+        <p class="form-error" id="error" role="alert" hidden></p>
+
+        <button type="submit" class="btn btn-primary" id="submit">Request account</button>
+        <p class="switch">Already have an account? <a href="/login.html">Sign in</a></p>
+      </form>
+    </section>
+
+    <section class="card" id="doneCard" hidden>
+      <h2>Request sent</h2>
+      <p id="doneText"></p>
+      <p class="muted">You'll be able to sign in as soon as an administrator approves your account.</p>
+      <a class="btn btn-primary" href="/login.html">Go to sign in</a>
+    </section>
+  </main>
+
+  <script src="/js/register.js"></script>
+</body>
+</html>

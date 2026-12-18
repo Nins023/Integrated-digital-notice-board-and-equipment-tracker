@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Campus Hub</title>
+  <link rel="stylesheet" href="/css/admin-dashboard.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Campus Hub</h1>
+        <p>Admin dashboard</p>
+      </div>
+      <button type="button" class="btn btn-light" id="signOut">Sign out</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="Totals">
+      <div class="card stat"><span class="stat-num" id="statAccounts">0</span><span class="stat-label">Accounts to review</span></div>
+      <div class="card stat"><span class="stat-num" id="statPending">0</span><span class="stat-label">Posts pending</span></div>
+      <div class="card stat"><span class="stat-num" id="statApproved">0</span><span class="stat-label">Posts approved</span></div>
+      <div class="card stat"><span class="stat-num" id="statRejected">0</span><span class="stat-label">Posts rejected</span></div>
+    </section>
+
+    <section class="card" aria-labelledby="accountsHeading">
+      <div class="card-head">
+        <div>
+          <h2 id="accountsHeading">Account requests</h2>
+          <p class="muted">Students and faculty can sign in only after you approve their account.</p>
+        </div>
+      </div>
+
+      <div class="tabs" id="accountTabs" role="tablist" aria-label="Filter accounts by status">
+        <button class="tab active" role="tab" data-status="PENDING">Pending</button>
+        <button class="tab" role="tab" data-status="APPROVED">Approved</button>
+        <button class="tab" role="tab" data-status="REJECTED">Rejected</button>
+      </div>
+
+      <ul class="request-list" id="accountList" aria-live="polite"></ul>
+      <div class="empty" id="accountEmpty" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="postsHeading">
+      <div class="card-head">
+        <div>
+          <h2 id="postsHeading">Faculty posts</h2>
+          <p class="muted">Review events and found items before they appear on the board.</p>
+        </div>
+        <input type="search" id="search" placeholder="Search by name, department or title" aria-label="Search requests">
+      </div>
+
+      <div class="tabs" id="postTabs" role="tablist" aria-label="Filter posts by status">
+        <button class="tab active" role="tab" data-status="PENDING">Pending</button>
+        <button class="tab" role="tab" data-status="APPROVED">Approved</button>
+        <button class="tab" role="tab" data-status="REJECTED">Rejected</button>
+      </div>
+
+      <ul class="request-list" id="requestList" aria-live="polite"></ul>
+      <div class="empty" id="emptyState" hidden></div>
+    </section>
+
+    <section class="card" aria-labelledby="equipmentHeading">
+      <div class="card-head">
+        <div>
+          <h2 id="equipmentHeading">Equipment</h2>
+          <p class="muted">Add items students can borrow, update stock, or mark them as under maintenance.</p>
+        </div>
+        <button type="button" class="btn btn-approve" id="addEquipment">Add equipment</button>
+      </div>
+
+      <ul class="request-list" id="equipmentList" aria-live="polite"></ul>
+      <div class="empty" id="equipmentEmpty" hidden></div>
+    </section>
+  </main>
+
+  <dialog id="rejectDialog">
+    <form method="dialog" id="rejectForm">
+      <h3 id="rejectHeading">Reject this post?</h3>
+      <p class="muted" id="rejectTarget"></p>
+      <label for="rejectReason">Reason (they will see this)</label>
+      <textarea id="rejectReason" rows="4" placeholder="Explain why this can't be approved"></textarea>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="rejectCancel">Cancel</button>
+        <button type="submit" class="btn btn-reject" id="rejectSubmit" value="confirm">Reject post</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="equipmentDialog">
+    <form method="dialog" id="equipmentForm">
+      <h3 id="equipmentTitle">Add equipment</h3>
+
+      <label for="eqName">Name</label>
+      <input type="text" id="eqName" required>
+
+      <div class="form-grid">
+        <div>
+          <label for="eqCategory">Category</label>
+          <input type="text" id="eqCategory" placeholder="e.g. Audio-visual">
+        </div>
+        <div>
+          <label for="eqLocation">Pick-up location</label>
+          <input type="text" id="eqLocation" placeholder="e.g. Media Center">
+        </div>
+        <div>
+          <label for="eqTotal">Total quantity</label>
+          <input type="number" id="eqTotal" min="0" value="1" required>
+        </div>
+        <div>
+          <label for="eqAvailable">Available now</label>
+          <input type="number" id="eqAvailable" min="0" value="1" required>
+        </div>
+      </div>
+
+      <label for="eqNotes">Notes for students</label>
+      <textarea id="eqNotes" rows="2" placeholder="Optional, e.g. Return by 5:00 PM"></textarea>
+
+      <label class="check"><input type="checkbox" id="eqMaintenance"> Under maintenance (students can't borrow it)</label>
+
+      <p class="form-error" id="equipmentError" role="alert" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-ghost" id="equipmentCancel">Cancel</button>
+        <button type="submit" class="btn btn-approve" id="equipmentSubmit">Save equipment</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="/js/admin-dashboard.js"></script>
+</body>
+</html>
