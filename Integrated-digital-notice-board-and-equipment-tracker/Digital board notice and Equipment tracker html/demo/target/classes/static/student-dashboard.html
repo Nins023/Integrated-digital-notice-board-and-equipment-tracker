@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Dashboard | Campus Hub</title>
+  <link rel="stylesheet" href="/css/student-dashboard.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div>
+        <h1>Campus Hub</h1>
+        <p>Student dashboard</p>
+      </div>
+      <div class="header-user">
+        <span id="welcomeName"></span>
+        <button type="button" class="btn btn-light" id="signOut">Sign out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="Campus summary">
+      <div class="card stat"><span class="stat-num" id="statEquipment">0</span><span class="stat-label">Equipment available now</span></div>
+      <div class="card stat"><span class="stat-num" id="statEvents">0</span><span class="stat-label">Upcoming events</span></div>
+      <div class="card stat"><span class="stat-num" id="statFound">0</span><span class="stat-label">Found items</span></div>
+    </section>
+
+    <section class="card">
+      <div class="tabs" role="tablist" aria-label="Student sections">
+        <button class="tab active" role="tab" id="tab-equipment" aria-selected="true" aria-controls="panel-equipment" data-tab="equipment">Equipment</button>
+        <button class="tab" role="tab" id="tab-events" aria-selected="false" aria-controls="panel-events" data-tab="events">Events</button>
+        <button class="tab" role="tab" id="tab-found" aria-selected="false" aria-controls="panel-found" data-tab="found">Lost &amp; found</button>
+      </div>
+
+      <!-- Equipment -->
+      <div id="panel-equipment" role="tabpanel" aria-labelledby="tab-equipment">
+        <div class="panel-head">
+          <div>
+            <h2>Equipment availability</h2>
+            <p class="muted">Check what you can borrow before you make the trip.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="equipmentSearch" placeholder="Search equipment" aria-label="Search equipment">
+          <select id="equipmentCategory" aria-label="Filter by category"></select>
+          <label class="check"><input type="checkbox" id="availableOnly"> Available only</label>
+        </div>
+        <ul class="equipment-grid" id="equipmentList"></ul>
+        <div class="empty" id="equipmentEmpty" hidden></div>
+      </div>
+
+      <!-- Events -->
+      <div id="panel-events" role="tabpanel" aria-labelledby="tab-events" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Upcoming events</h2>
+            <p class="muted">Announcements from faculty, soonest first.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="eventSearch" placeholder="Search events" aria-label="Search events">
+        </div>
+        <ul class="event-list" id="eventList"></ul>
+        <div class="empty" id="eventEmpty" hidden></div>
+      </div>
+
+      <!-- Lost & found -->
+      <div id="panel-found" role="tabpanel" aria-labelledby="tab-found" hidden>
+        <div class="panel-head">
+          <div>
+            <h2>Found on campus</h2>
+            <p class="muted">Lost something? Search here. If it's yours, go to the listed place and be ready to describe it.</p>
+          </div>
+        </div>
+        <div class="toolbar">
+          <input type="search" id="foundSearch" placeholder="Search for your item, e.g. umbrella, wallet, blue" aria-label="Search found items">
+        </div>
+        <ul class="found-list" id="foundList"></ul>
+        <div class="empty" id="foundEmpty" hidden></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script src="/js/student-dashboard.js"></script>
+</body>
+</html>
