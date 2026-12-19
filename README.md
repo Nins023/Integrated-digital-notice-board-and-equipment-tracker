@@ -2,6 +2,16 @@
 
 Campus Hub is a web app for a school campus. Faculty post events and found items, students read the notice board and check which equipment they can borrow, and administrators approve new accounts and posts and manage the equipment list.
 
+#Contribution
+Markangelo Geraldez:
+Role - Fullstack, UI/UX & QA
+
+Niño De Dios:
+Role - 2nd dev, PM & Scrum 
+
+Edgar Camu:
+Role - UI/UX
+
 ## Table of Contents
 
 1. [Target Audience](#target-audience)
