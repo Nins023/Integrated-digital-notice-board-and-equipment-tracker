@@ -1,0 +1,16 @@
+Development Progress Report - Nov 30,2026
+
+Completed: Initialized the system data base and develop the role-bases login page
+(Student, Faculty, and Admin)
+
+Status: Not yet tested(pending,functional and conncetivity testing)
+
+Progress Report - Dec 19, 2026
+
+On December 19, 2026, completed manual QA testing for the Campus Hub project before the group defense.
+Out of 17 test cases, 16 passed and 0 failed, so the core features like login, approvals, notice board, and equipment tracking all work.
+One test case (T17) was not tested yet, which checks whether logged-out users are blocked from the admin dashboard.
+QA found five minor and security issues (B1 to B5), plus a few code notes on credentials, Spring Security, README alignment, Maven wrapper, and a duplicate H2 dependency.
+The app is ready for demo once the priority security fixes (B3 and B5) are done and retested with T17[span_0](start_span)[span_0](end_span)[span_1](start_span)[span_1](end_span)[span_2](start_span)[span_2](end_span)[span_3](start_span)[span_3](end_span).
+Completed: QA checked 16/17 cases (B1-B5 logged); proof screenshots for QA and Docs saved in the Screenshots folder.
+Status: Pending polish, T17 retest, B3/B5 security fixes, and final repo release for feature list & collab.
