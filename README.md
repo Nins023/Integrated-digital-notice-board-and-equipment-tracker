@@ -4,13 +4,22 @@ Campus Hub is a web app for a school campus. Faculty post events and found items
 
 # Contribution
 Markangelo Geraldez:
-Role - Fullstack, UI/UX & QA
+Role - Fullstack & UI/UX
 
 Niño De Dios:
 Role - 2nd dev, PM & Scrum 
 
 Edgar Camu:
 Role - UI/UX
+
+Jebb Gelilang:
+Role - Docs
+
+Kyla Trinidad & Miguela Vistar:
+Role - QA
+
+Jared Sales:
+Role - PM
 
 ## Table of Contents
 
